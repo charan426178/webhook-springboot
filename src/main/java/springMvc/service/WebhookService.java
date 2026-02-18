@@ -26,9 +26,7 @@ public class WebhookService {
         RestTemplate restTemplate = new RestTemplate();
 
         try {
-            // =========================
-            // STEP 1: GENERATE WEBHOOK
-            // =========================
+            
 
             Map<String, String> requestBody = new HashMap<>();
             requestBody.put("name", config.getName());
@@ -56,25 +54,19 @@ public class WebhookService {
             System.out.println("TOKEN: " + token);
             System.out.println("Webhook generated!");
 
-            // =========================
-            // STEP 2: GENERATE SQL
-            // =========================
+         
 
             String finalQuery = sqlService.getFinalQuery(config.getRegNo());
 
-            // remove line breaks for safety
             finalQuery = finalQuery.replace("\n", " ").trim();
 
             System.out.println("\nGenerated SQL:\n" + finalQuery);
 
-            // =========================
-            // STEP 3: SUBMIT ANSWER
-            // =========================
+        
 
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
 
-            // IMPORTANT: do NOT use Bearer
             headers.set("Authorization", token);
 
             Map<String, String> answerBody = new HashMap<>();
@@ -93,10 +85,10 @@ public class WebhookService {
             System.out.println("\nSERVER RESPONSE:");
             System.out.println(result.getBody());
 
-            System.out.println("\n✅ SUCCESSFULLY SUBMITTED!");
+            System.out.println("\n SUCCESSFULLY SUBMITTED");
 
         } catch (Exception e) {
-            System.out.println("\n❌ ERROR OCCURRED:");
+            System.out.println("\n ERROR");
             e.printStackTrace();
         }
     }
